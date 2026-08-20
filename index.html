@@ -12,20 +12,16 @@
       -webkit-tap-highlight-color: transparent;
       word-break: keep-all;
     }
-    /* iOS 사파리 자동 줌 방지 (16px 이상 유지) */
-    input[type="text"], textarea {
-      font-size: 16px !important;
-    }
+    input[type="text"], textarea { font-size: 16px !important; }
     textarea { resize: vertical; }
   </style>
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased min-h-screen">
 
-  <!-- 1. 수행평가 응시 화면 -->
+  <!-- ================= 1. 학생용 수행평가 입력 화면 ================= -->
   <div id="surveySection" class="w-full max-w-3xl mx-auto py-4 px-3 sm:py-8 sm:px-6">
     <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
       
-      <!-- 상단 제목 -->
       <div class="bg-slate-900 text-white p-5 sm:p-7 text-center border-b-4 border-blue-600">
         <span class="inline-block bg-blue-600/30 text-blue-300 text-xs font-semibold px-2.5 py-1 rounded-full mb-2">3학년 여행지리</span>
         <h1 class="text-xl sm:text-2xl font-bold tracking-tight">여행지리 수행평가1-여행의 의미 찾기</h1>
@@ -93,7 +89,7 @@
         <!-- 문항 3 & 4 (선택 트랙) -->
         <div class="bg-amber-50/70 p-4 sm:p-5 rounded-xl border border-amber-200 space-y-4">
           <div class="border-b border-amber-200/80 pb-3">
-            <h2 class="text-sm sm:text-base font-bold text-amber-950">[문항 3~4] 여행 경험과 성찰 (택 1, 30점)</h2>
+            <h2 class="text-sm sm:text-base font-bold text-amber-950">[문항 3~4] 여행 경험과 성찰 (총 30점 / 택 1)</h2>
             <p class="text-xs text-amber-800 mt-0.5 mb-3">직접 여행 경험 유무에 맞는 트랙을 선택하세요.</p>
             
             <div class="grid grid-cols-2 gap-2">
@@ -130,7 +126,7 @@
             <span class="bg-slate-800 text-white text-xs px-2 py-0.5 rounded mr-2">읽기 자료</span> 제시문 [C] 보여주기 위한 여행
           </h2>
           <div class="text-xs sm:text-sm leading-relaxed text-slate-700 bg-white p-3 rounded-lg border border-slate-200 space-y-1.5">
-            <p>최근에는 유명 유적지보다 SNS 인생 샷 명소를 중심으로 여행지를 정하는 추세입니다. 이는 지역 경제를 살리기도 하지만, 주민 사생활 침해나 섬 폐쇄 등 환경과 주민 삶을 위협하는 <strong>'오버투어리즘'</strong>을 유발합니다. 이에 따라 사진보다 현지의 경험과 문화를 중시하는 '슬로우 트래블', '로컬 체험 여행' 등의 대안이 나타나고 있습니다.</p>
+            <p>최근에는 유명 유적지보다 SNS 인생 샷 명소를 중심으로 여행지를 정하는 추세입니다. 이는 지역 경제를 살리기도 하지만, 관광 수용력을 초과하는 <strong>'오버투어리즘'</strong>을 유발합니다. 이에 따라 사진보다 현지의 경험과 문화를 중시하는 '슬로우 트래블', '로컬 체험 여행' 등의 대안이 나타나고 있습니다.</p>
           </div>
         </div>
 
@@ -154,7 +150,7 @@
             class="w-full p-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 focus:outline-none"></textarea>
         </div>
 
-        <!-- 문항 7 (모바일 친화형 터치 버튼 구성) -->
+        <!-- 문항 7 -->
         <div class="bg-slate-50 p-4 sm:p-5 rounded-xl border border-slate-200 space-y-4">
           <h2 class="text-sm sm:text-base font-bold text-slate-900">
             [문항 7] 제시된 여행 사례들이 여행의 종류 중 어디에 해당하는지 골라보세요. <span class="text-blue-600 text-xs sm:text-sm font-semibold">(10점)</span>
@@ -217,7 +213,6 @@
           </div>
         </div>
 
-        <!-- 저장 버튼 (모바일 풀 너비 및 터치 반응) -->
         <div class="pt-3">
           <button type="submit"
             class="w-full py-4 px-6 bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-white font-bold text-base sm:text-lg rounded-xl shadow-lg transition duration-150 cursor-pointer active:scale-[0.99]">
@@ -228,7 +223,7 @@
     </div>
   </div>
 
-  <!-- 2. 저장 후 송출 화면 (정중앙 수고하셨습니다 문구 + 하단 숨김 버튼) -->
+  <!-- ================= 2. 저장 완료 화면 ================= -->
   <div id="completeSection" class="hidden min-h-screen flex flex-col justify-between items-center px-4 py-12">
     <div></div>
     
@@ -242,16 +237,121 @@
       <p class="text-slate-600 text-sm sm:text-base font-medium">수행평가 답안 저장이 정상적으로 완료되었습니다.</p>
     </div>
 
-    <!-- 하단 은은한 교사용 다운로드 버튼 -->
-    <div class="w-full text-center pt-6">
+    <!-- 하단 은은한 교사용 진입 링크 -->
+    <div class="w-full text-center pt-6 space-x-3">
+      <button onclick="openGradingDashboard()" 
+        class="text-[11px] text-slate-400 hover:text-slate-700 bg-transparent py-1 px-2.5 rounded transition cursor-pointer">
+        🔐 교사용 채점 대시보드
+      </button>
       <button onclick="downloadDatasetCSV()" 
-        class="text-[11px] text-slate-400 hover:text-slate-600 bg-transparent py-1 px-3 rounded transition cursor-pointer">
-        📊 통계 분석 데이터셋 다운로드 (.csv)
+        class="text-[11px] text-slate-400 hover:text-slate-700 bg-transparent py-1 px-2.5 rounded transition cursor-pointer">
+        📊 데이터셋 다운로드(.csv)
       </button>
     </div>
   </div>
 
+  <!-- ================= 3. 교사용 채점 대시보드 ================= -->
+  <div id="gradingSection" class="hidden w-full max-w-4xl mx-auto py-6 px-3 sm:py-8 sm:px-6">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+      
+      <!-- 상단 툴바 -->
+      <div class="bg-slate-900 text-white p-5 sm:p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+          <h2 class="text-xl font-bold">교사용 수행평가 채점 대시보드</h2>
+          <p class="text-xs text-slate-300 mt-1">루브릭 기준표에 따라 문항별 척도를 선택하면 총점이 자동 계산됩니다.</p>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <button onclick="downloadDatasetCSV()" class="flex-1 sm:flex-initial text-xs bg-blue-600 hover:bg-blue-500 font-bold px-3.5 py-2 rounded-lg transition shadow">
+            📥 최종 CSV 다운로드
+          </button>
+          <button onclick="closeGradingDashboard()" class="text-xs bg-slate-700 hover:bg-slate-600 px-3 py-2 rounded-lg transition">
+            닫기
+          </button>
+        </div>
+      </div>
+
+      <!-- 본문 영역 -->
+      <div class="p-4 sm:p-6 space-y-6">
+        <!-- 학생 선택 셀렉터 -->
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <label for="studentSelect" class="font-bold text-sm text-slate-900 whitespace-nowrap">채점 대상 학생 선택:</label>
+          <select id="studentSelect" onchange="loadStudentForGrading(this.value)" 
+            class="w-full sm:w-auto flex-1 p-2 bg-white border border-slate-300 rounded-lg text-sm font-semibold focus:ring-2 focus:ring-slate-900">
+          </select>
+          <div id="gradeSummaryBadge" class="text-sm font-extrabold px-3 py-1.5 rounded-lg bg-blue-100 text-blue-900 whitespace-nowrap">
+            총점: 0 / 100점
+          </div>
+        </div>
+
+        <!-- 문항별 채점 영역 컨테이너 -->
+        <div id="gradingCardContainer" class="space-y-6">
+          <!-- JS 동적 생성 -->
+        </div>
+
+        <!-- 하단 채점 저장 버튼 -->
+        <div class="pt-4 border-t flex justify-end gap-3">
+          <button onclick="saveCurrentGrading()" class="w-full sm:w-auto px-6 py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl shadow transition">
+            현재 학생 채점 결과 저장
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
   <script>
+    // 채점기준표 (루브릭) 데이터 매핑
+    const rubrics = {
+      q1: {
+        title: "[문항 1] 여행의 의미 종합 (15점)",
+        scales: [
+          { score: 15, label: "상 (15점)", desc: "제시문 A와 B에 나타난 여행의 의미를 각각 정확히 설명하고 두 자료를 연결해 여행의 의미를 종합적으로 서술함" },
+          { score: 12, label: "중 (12점)", desc: "제시문 A와 B 중 한 가지만 활용해 여행의 의미를 서술하거나 각각의 설명을 다소 단순하게 서술함" },
+          { score: 6,  label: "하 (6점)",  desc: "제시문 A와 B의 내용을 그대로 나열하는 경우가 있고 단편적인 부분만 서술함" }
+        ]
+      },
+      q2: {
+        title: "[문항 2] 여행의 이유 서술 (15점)",
+        scales: [
+          { score: 15, label: "상 (15점)", desc: "여행의 의미와 이유를 명확하면서도 구체적이고 설득력 있게 서술함" },
+          { score: 12, label: "중 (12점)", desc: "여행의 의미와 이유에 대해 진술했으나 다소 단순하게 서술함" },
+          { score: 6,  label: "하 (6점)",  desc: "여행의 의미와 이유에 대한 의견이 거의 드러나지 않음" }
+        ]
+      },
+      q3: {
+        title: "[문항 3] 기대와 실제의 차이 사례 소개 (15점)",
+        scales: [
+          { score: 15, label: "상 (15점)", desc: "여행 사례와 관련해 기대와 실제 경험에 대한 차이를 구체적으로 소개함" },
+          { score: 12, label: "중 (12점)", desc: "여행 사례와 관련해 기대와 실제 경험에 대한 소개가 다소 단순하고 구체적이지 않음" },
+          { score: 6,  label: "하 (6점)",  desc: "여행 사례와 관련해 기대와 실제 경험에 대한 단순하게 나열함" }
+        ]
+      },
+      q4: {
+        title: "[문항 4] 여행 경험이 준 영향과 성찰 (15점)",
+        scales: [
+          { score: 15, label: "상 (15점)", desc: "여행 경험이 자신에게 준 영향을 비판적으로 성찰해 명확하게 서술함" },
+          { score: 12, label: "중 (12점)", desc: "여행 경험이 자신에게 준 영향에 대해 일반적인 의견을 서술함" },
+          { score: 6,  label: "하 (6점)",  desc: "여행 경험이 자신에게 준 영향에 대해 현상의 표면을 탐색하는 수준으로 서술함" }
+        ]
+      },
+      q5: {
+        title: "[문항 5] 두 제시문(광고·SNS) 태도의 공통점 분석 (15점)",
+        scales: [
+          { score: 15, label: "상 (15점)", desc: "비판적 성찰을 통해 두 제시문의 공통점을 정확히 파악하고 구체적으로 서술함" },
+          { score: 12, label: "중 (12점)", desc: "두 제시문의 공통점을 파악해서 다소 단순하게 서술함" },
+          { score: 6,  label: "하 (6점)",  desc: "두 제시문의 공통점을 찾지 못했거나 자료를 재진술하는 수준으로 서술함" }
+        ]
+      },
+      q6: {
+        title: "[문항 6] 이미지 중심 여행 시 놓치기 쉬운 점과 태도 (15점)",
+        scales: [
+          { score: 15, label: "상 (15점)", desc: "여행자로서의 공감과 태도에 대해 도출해 내면화된 관점에서 구체적으로 서술함" },
+          { score: 12, label: "중 (12점)", desc: "여행자로서의 공감과 태도에 대해 보편적이고 일반적인 의견을 서술함" },
+          { score: 6,  label: "하 (6점)",  desc: "여행자로서의 공감과 태도에 대해 공감하나 의견을 제대로 표현하지 못함" }
+        ]
+      }
+    };
+
     function toggleTrack(type) {
       const q3Label = document.getElementById('q3_label');
       const q4Label = document.getElementById('q4_label');
@@ -268,7 +368,6 @@
 
     function processSubmit(e) {
       e.preventDefault();
-      
       const form = document.getElementById('quizForm');
       const studentId = document.getElementById('studentId').value.trim();
       const studentName = document.getElementById('studentName').value.trim();
@@ -283,6 +382,7 @@
       const q7_dest = form.querySelector('input[name="q7_destination"]:checked').value;
       const q7_per = form.querySelector('input[name="q7_period"]:checked').value;
 
+      // 7번 문항 객관식 자동 채점
       let q7_score = 0;
       if (q7_mot === '교육 여행') q7_score += 4;
       if (q7_dest === '국외 여행') q7_score += 3;
@@ -296,30 +396,157 @@
                         String(now.getMinutes()).padStart(2, '0');
 
       currentResponse = {
+        id: Date.now(),
         timestamp: timestamp,
         studentId: studentId,
         studentName: studentName,
         trackType: trackType,
-        q1: q1,
-        q2: q2,
-        q3: q3,
-        q4: q4,
-        q5: q5,
-        q6: q6,
-        q7_mot: q7_mot,
-        q7_dest: q7_dest,
-        q7_per: q7_per,
-        q7_score: q7_score
+        q1: q1, q2: q2, q3: q3, q4: q4, q5: q5, q6: q6,
+        q7_mot: q7_mot, q7_dest: q7_dest, q7_per: q7_per,
+        q7_score: q7_score,
+        // 교사 채점 점수 (초기값 빈칸)
+        scores: { q1: null, q2: null, q3: null, q4: null, q5: null, q6: null }
       };
 
       let allData = JSON.parse(localStorage.getItem('travel_geo_eval_data') || '[]');
       allData.push(currentResponse);
       localStorage.setItem('travel_geo_eval_data', JSON.stringify(allData));
 
-      // 화면 전환
       document.getElementById('surveySection').classList.add('hidden');
       document.getElementById('completeSection').classList.remove('hidden');
       window.scrollTo(0, 0);
+    }
+
+    // ================= 교사용 대시보드 로직 =================
+    let currentStudentIndex = 0;
+
+    function openGradingDashboard() {
+      const allData = JSON.parse(localStorage.getItem('travel_geo_eval_data') || '[]');
+      if (allData.length === 0) {
+        alert('제출된 학생 답안 데이터가 없습니다.');
+        return;
+      }
+
+      document.getElementById('completeSection').classList.add('hidden');
+      document.getElementById('surveySection').classList.add('hidden');
+      document.getElementById('gradingSection').classList.remove('hidden');
+
+      const select = document.getElementById('studentSelect');
+      select.innerHTML = '';
+      allData.forEach((item, index) => {
+        const opt = document.createElement('option');
+        opt.value = index;
+        opt.innerText = `[${item.studentId}] ${item.studentName} (${item.trackType}) - ${item.timestamp}`;
+        select.appendChild(opt);
+      });
+
+      loadStudentForGrading(0);
+    }
+
+    function closeGradingDashboard() {
+      document.getElementById('gradingSection').classList.add('hidden');
+      document.getElementById('completeSection').classList.remove('hidden');
+    }
+
+    function loadStudentForGrading(index) {
+      currentStudentIndex = parseInt(index);
+      const allData = JSON.parse(localStorage.getItem('travel_geo_eval_data') || '[]');
+      const student = allData[currentStudentIndex];
+      const container = document.getElementById('gradingCardContainer');
+      container.innerHTML = '';
+
+      // 1~6번 서술형 문항 채점 카드 렌더링
+      for (let i = 1; i <= 6; i++) {
+        const qKey = 'q' + i;
+        const rubric = rubrics[qKey];
+        const studentAnswer = student[qKey] || '(작성 내용 없음)';
+        const savedScore = student.scores ? student.scores[qKey] : null;
+
+        const card = document.createElement('div');
+        card.className = "bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm space-y-3";
+        card.innerHTML = `
+          <div class="border-b pb-2">
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base">${rubric.title}</h3>
+          </div>
+          <div class="bg-slate-50 p-3.5 rounded-lg text-sm text-slate-800 whitespace-pre-wrap border border-slate-200 font-sans">
+            ${escapeHTML(studentAnswer)}
+          </div>
+          <div class="pt-2">
+            <p class="text-xs font-bold text-slate-500 mb-2">루브릭 평가 기준 선택 (클릭):</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              ${rubric.scales.map(scale => `
+                <label class="flex flex-col p-3 rounded-lg border cursor-pointer transition text-xs ${savedScore === scale.score ? 'bg-blue-50 border-blue-600 ring-2 ring-blue-600' : 'bg-white border-slate-200 hover:border-slate-400'}">
+                  <div class="flex items-center justify-between font-bold mb-1 ${savedScore === scale.score ? 'text-blue-900' : 'text-slate-800'}">
+                    <span>${scale.label}</span>
+                    <input type="radio" name="score_${qKey}" value="${scale.score}" ${savedScore === scale.score ? 'checked' : ''} 
+                      onchange="updateScore('${qKey}', ${scale.score})" class="text-blue-600">
+                  </div>
+                  <span class="text-[11px] text-slate-600 leading-snug">${scale.desc}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `;
+        container.appendChild(card);
+      }
+
+      // 7번 문항 자동 채점 결과 표시 카드
+      const q7Card = document.createElement('div');
+      q7Card.className = "bg-slate-50 p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm";
+      q7Card.innerHTML = `
+        <div class="flex justify-between items-center border-b pb-2 mb-3">
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base">[문항 7] 여행 유형 분류 (객관식 자동 채점)</h3>
+          <span class="text-sm font-bold text-blue-700">${student.q7_score}점 / 10점 만점</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-xs">
+          <div class="p-2 bg-white rounded border"><strong>동기:</strong> ${student.q7_mot} (${student.q7_mot === '교육 여행' ? '4점' : '0점'})</div>
+          <div class="p-2 bg-white rounded border"><strong>대상지:</strong> ${student.q7_dest} (${student.q7_dest === '국외 여행' ? '3점' : '0점'})</div>
+          <div class="p-2 bg-white rounded border"><strong>기간:</strong> ${student.q7_per} (${student.q7_per === '장기 여행' ? '3점' : '0점'})</div>
+        </div>
+      `;
+      container.appendChild(q7Card);
+
+      calculateTotalDisplay();
+    }
+
+    function updateScore(qKey, score) {
+      const allData = JSON.parse(localStorage.getItem('travel_geo_eval_data') || '[]');
+      if (!allData[currentStudentIndex].scores) {
+        allData[currentStudentIndex].scores = {};
+      }
+      allData[currentStudentIndex].scores[qKey] = score;
+      localStorage.setItem('travel_geo_eval_data', JSON.stringify(allData));
+      
+      // UI 라디오 버튼 스타일 갱신
+      loadStudentForGrading(currentStudentIndex);
+    }
+
+    function calculateTotalDisplay() {
+      const allData = JSON.parse(localStorage.getItem('travel_geo_eval_data') || '[]');
+      const student = allData[currentStudentIndex];
+      let sum = student.q7_score || 0;
+      let allGraded = true;
+
+      for (let i = 1; i <= 6; i++) {
+        const val = student.scores ? student.scores['q' + i] : null;
+        if (val !== null && val !== undefined) {
+          sum += val;
+        } else {
+          allGraded = false;
+        }
+      }
+
+      const badge = document.getElementById('gradeSummaryBadge');
+      badge.innerText = `총점: ${sum} / 100점 ${allGraded ? '(채점 완료)' : '(채점 진행 중)'}`;
+      badge.className = `text-sm font-extrabold px-3 py-1.5 rounded-lg whitespace-nowrap ${allGraded ? 'bg-green-100 text-green-900' : 'bg-blue-100 text-blue-900'}`;
+    }
+
+    function saveCurrentGrading() {
+      alert('현재 학생의 채점 점수가 정상적으로 저장되었습니다.');
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function escapeCSV(text) {
@@ -328,6 +555,7 @@
       return `"${str}"`;
     }
 
+    // 통계 분석용(t-test) 완성 CSV 다운로드
     function downloadDatasetCSV() {
       let allData = JSON.parse(localStorage.getItem('travel_geo_eval_data') || '[]');
       if (allData.length === 0 && currentResponse) {
@@ -344,13 +572,27 @@
         "문항1_답안", "문항2_답안", "문항3_답안", "문항4_답안", "문항5_답안", "문항6_답안",
         "문항7_동기", "문항7_대상지", "문항7_기간",
         "문항1_채점(15)", "문항2_채점(15)", "문항3_채점(15)", "문항4_채점(15)", "문항5_채점(15)", "문항6_채점(15)", "문항7_점수(10)",
-        "총점", "t검정_집단구분(독립변수)"
+        "총점(100)", "t검정_집단구분"
       ];
 
       let csvRows = [];
       csvRows.push(headers.join(","));
 
       allData.forEach(row => {
+        const sc = row.scores || {};
+        const q1_s = sc.q1 !== undefined && sc.q1 !== null ? sc.q1 : "";
+        const q2_s = sc.q2 !== undefined && sc.q2 !== null ? sc.q2 : "";
+        const q3_s = sc.q3 !== undefined && sc.q3 !== null ? sc.q3 : "";
+        const q4_s = sc.q4 !== undefined && sc.q4 !== null ? sc.q4 : "";
+        const q5_s = sc.q5 !== undefined && sc.q5 !== null ? sc.q5 : "";
+        const q6_s = sc.q6 !== undefined && sc.q6 !== null ? sc.q6 : "";
+        const q7_s = row.q7_score || 0;
+
+        let total = "";
+        if (q1_s !== "" && q2_s !== "" && q3_s !== "" && q4_s !== "" && q5_s !== "" && q6_s !== "") {
+          total = Number(q1_s) + Number(q2_s) + Number(q3_s) + Number(q4_s) + Number(q5_s) + Number(q6_s) + Number(q7_s);
+        }
+
         const rowData = [
           escapeCSV(row.timestamp),
           escapeCSV(row.studentId),
@@ -365,10 +607,10 @@
           escapeCSV(row.q7_mot),
           escapeCSV(row.q7_dest),
           escapeCSV(row.q7_per),
-          "", "", "", "", "", "",
-          row.q7_score,
-          "",
-          ""
+          q1_s, q2_s, q3_s, q4_s, q5_s, q6_s,
+          q7_s,
+          total,
+          "" // 통계 분석용 집단 구분칸 (실험군/통제군 등 기입용)
         ];
         csvRows.push(rowData.join(","));
       });
@@ -378,7 +620,7 @@
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.setAttribute("href", url);
-      link.setAttribute("download", `여행지리_수행평가1_통계데이터_${new Date().toISOString().slice(0,10)}.csv`);
+      link.setAttribute("download", `여행지리_수행평가1_최종채점데이터_${new Date().toISOString().slice(0,10)}.csv`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
