@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>여행지리 수행평가1-여행의 의미 찾기</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { 
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      word-break: keep-all;
+    }
+    /* iOS 사파리 자동 줌 방지 (16px 이상 유지) */
+    input[type="text"], textarea {
+      font-size: 16px !important;
+    }
+    textarea { resize: vertical; }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen">
+
+  <!-- 1. 수행평가 응시 화면 -->
+  <div id="surveySection" class="w-full max-w-3xl mx-auto py-4 px-3 sm:py-8 sm:px-6">
+    <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+      
+      <!-- 상단 제목 -->
+      <div class="bg-slate-900 text-white p-5 sm:p-7 text-center border-b-4 border-blue-600">
+        <span class="inline-block bg-blue-600/30 text-blue-300 text-xs font-semibold px-2.5 py-1 rounded-full mb-2">3학년 여행지리</span>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">여행지리 수행평가1-여행의 의미 찾기</h1>
+        <p class="mt-1.5 text-slate-300 text-xs sm:text-sm">제시문을 꼼꼼히 읽고 각 문항에 자신의 생각을 진솔하게 작성해 주세요.</p>
+      </div>
+
+      <form id="quizForm" onsubmit="processSubmit(event)" class="p-4 sm:p-7 space-y-6 sm:space-y-8">
+        
+        <!-- 학번 및 이름 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+          <div>
+            <label for="studentId" class="block text-sm font-bold text-slate-900 mb-1">학번 <span class="text-red-500">*</span></label>
+            <input type="text" id="studentId" required placeholder="예: 30101" inputmode="numeric"
+              class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 focus:outline-none bg-white font-medium">
+          </div>
+          <div>
+            <label for="studentName" class="block text-sm font-bold text-slate-900 mb-1">이름 <span class="text-red-500">*</span></label>
+            <input type="text" id="studentName" required placeholder="성명을 입력하세요"
+              class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 focus:outline-none bg-white font-medium">
+          </div>
+        </div>
+
+        <!-- 읽기 자료 [A] & [B] -->
+        <div class="bg-slate-50 p-4 sm:p-5 rounded-xl border border-slate-200 space-y-3.5">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900 flex items-center border-b pb-2">
+            <span class="bg-slate-800 text-white text-xs px-2 py-0.5 rounded mr-2">읽기 자료</span> 제시문 [A] & [B]
+          </h2>
+          <div class="text-xs sm:text-sm leading-relaxed space-y-3 text-slate-700">
+            <div class="p-3 bg-white rounded-lg border border-slate-200">
+              <p class="font-bold text-slate-900 mb-1">A. 길 없는 숲에 기쁨이 있다 - 조지 고든 바이런</p>
+              <p class="italic text-slate-600">
+                길 없는 숲에 기쁨이 있다 / 외로운 바닷가에 황홀이 있다 / 아무도 침범치 않는 곳 / 깊은 바다 곁, 그 함성의 음악에 사귐이 있다<br>
+                난 사람을 덜 사랑하기보다 자연을 더 사랑한다 / 이러한 우리의 만남을 통해 / 현재나 과거의 나로부터 물러나 / 
+                우주와 뒤섞이며, 표현할 수는 없으나 온전히 숨길 수 없는 바를 느끼기에
+              </p>
+            </div>
+            <div class="p-3 bg-white rounded-lg border border-slate-200 space-y-2">
+              <p class="font-bold text-slate-900">B. 《여행의 기술》 - 알랭 드 보통</p>
+              <p><strong>[1. 기대에 대하여]</strong> 우리는 여행의 현실이 기대한 것이 아니라는 생각에 익숙하다... 바베이도스에 대한 생각은 팸플릿의 고정된 이미지(해변, 방갈로) 주변만 맴돌았으나 도착해보니 상상치 못한 석유 보관시설이나 초소 등도 있었다... 예술과 기대의 상상력은 단순화와 생략을 통해 삶에 생동감과 일관성을 부여한다.</p>
+              <p><strong>[2. 장소에 대하여]</strong> 비행기의 이륙에는 심리적 쾌감이 있다. 빠른 상승은 변화를 상징하며, 높은 곳에서 바라본 풍경은 우리 삶이 얼마나 작았는지를 깨닫게 하고 새로운 관점의 질서와 논리를 부여한다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 문항 1 -->
+        <div class="space-y-1.5">
+          <label for="q1" class="block font-bold text-sm sm:text-base text-slate-900">
+            [문항 1] 제시문 A(바이런의 시)와 B(알랭 드 보통의 글)에서 찾을 수 있는 여행의 의미를 각각 포함하여, 여행의 의미에 대해 종합적으로 서술하시오. 
+            <span class="text-blue-600 text-xs sm:text-sm font-semibold">(15점)</span>
+          </label>
+          <textarea id="q1" rows="4" required placeholder="제시문 A와 B의 핵심 관점을 연결하여 서술하세요."
+            class="w-full p-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 focus:outline-none"></textarea>
+        </div>
+
+        <!-- 문항 2 -->
+        <div class="space-y-1.5">
+          <label for="q2" class="block font-bold text-sm sm:text-base text-slate-900">
+            [문항 2] 이를 바탕으로 자신이 생각하는 '여행의 이유'를 서술하시오.
+            <span class="text-blue-600 text-xs sm:text-sm font-semibold">(15점)</span>
+          </label>
+          <textarea id="q2" rows="4" required placeholder="자신만의 생각을 설득력 있게 서술하세요."
+            class="w-full p-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 focus:outline-none"></textarea>
+        </div>
+
+        <!-- 문항 3 & 4 (선택 트랙) -->
+        <div class="bg-amber-50/70 p-4 sm:p-5 rounded-xl border border-amber-200 space-y-4">
+          <div class="border-b border-amber-200/80 pb-3">
+            <h2 class="text-sm sm:text-base font-bold text-amber-950">[문항 3~4] 여행 경험과 성찰 (택 1, 30점)</h2>
+            <p class="text-xs text-amber-800 mt-0.5 mb-3">직접 여행 경험 유무에 맞는 트랙을 선택하세요.</p>
+            
+            <div class="grid grid-cols-2 gap-2">
+              <label class="flex items-center justify-center p-2.5 bg-white border border-amber-300 rounded-lg cursor-pointer text-xs sm:text-sm font-semibold has-[:checked]:bg-amber-500 has-[:checked]:text-white has-[:checked]:border-amber-600 transition">
+                <input type="radio" name="trackType" value="직접 경험" checked onchange="toggleTrack(this.value)" class="hidden">
+                <span>1. 직접 여행 경험</span>
+              </label>
+              <label class="flex items-center justify-center p-2.5 bg-white border border-amber-300 rounded-lg cursor-pointer text-xs sm:text-sm font-semibold has-[:checked]:bg-amber-500 has-[:checked]:text-white has-[:checked]:border-amber-600 transition">
+                <input type="radio" name="trackType" value="미디어 간접 경험" onchange="toggleTrack(this.value)" class="hidden">
+                <span>2. 미디어 간접 경험</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="space-y-3.5">
+            <div>
+              <label id="q3_label" for="q3" class="block font-bold text-sm sm:text-base text-slate-900 mb-1">
+                [문항 3] 알랭 드 보통은 '기대에 대하여'에서 여행 전 상상한 이미지와 실제 여행지에 차이가 있다고 말한다. 자신의 여행 경험을 떠올려, '기대'와 '실제'가 달랐던 사례를 구체적으로 소개하시오. (15점)
+              </label>
+              <textarea id="q3" rows="4" required class="w-full p-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 focus:outline-none bg-white"></textarea>
+            </div>
+            <div>
+              <label id="q4_label" for="q4" class="block font-bold text-sm sm:text-base text-slate-900 mb-1">
+                [문항 4] 위 경험을 통해 어떤 영향(어떤 생각)을 받았는지 서술하시오. (15점)
+              </label>
+              <textarea id="q4" rows="4" required class="w-full p-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 focus:outline-none bg-white"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- 읽기 자료 [C] -->
+        <div class="bg-slate-50 p-4 sm:p-5 rounded-xl border border-slate-200 space-y-2.5">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900 flex items-center border-b pb-2">
+            <span class="bg-slate-800 text-white text-xs px-2 py-0.5 rounded mr-2">읽기 자료</span> 제시문 [C] 보여주기 위한 여행
+          </h2>
+          <div class="text-xs sm:text-sm leading-relaxed text-slate-700 bg-white p-3 rounded-lg border border-slate-200 space-y-1.5">
+            <p>최근에는 유명 유적지보다 SNS 인생 샷 명소를 중심으로 여행지를 정하는 추세입니다. 이는 지역 경제를 살리기도 하지만, 주민 사생활 침해나 섬 폐쇄 등 환경과 주민 삶을 위협하는 <strong>'오버투어리즘'</strong>을 유발합니다. 이에 따라 사진보다 현지의 경험과 문화를 중시하는 '슬로우 트래블', '로컬 체험 여행' 등의 대안이 나타나고 있습니다.</p>
+          </div>
+        </div>
+
+        <!-- 문항 5 -->
+        <div class="space-y-1.5">
+          <label for="q5" class="block font-bold text-sm sm:text-base text-slate-900">
+            [문항 5] 두 제시문(B의 광고 팸플릿 이미지, C의 SNS 인생샷)에서 여행자가 여행지를 대하는 방식의 공통점을 서술하시오.
+            <span class="text-blue-600 text-xs sm:text-sm font-semibold">(15점)</span>
+          </label>
+          <textarea id="q5" rows="4" required placeholder="두 제시문에서 나타난 공통적인 태도를 분석하여 서술하세요."
+            class="w-full p-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 focus:outline-none"></textarea>
+        </div>
+
+        <!-- 문항 6 -->
+        <div class="space-y-1.5">
+          <label for="q6" class="block font-bold text-sm sm:text-base text-slate-900">
+            [문항 6] '광고 이미지'와 'SNS 사진'은 오늘날 여행지를 선택하는 데 비슷한 역할을 한다. 이러한 방식으로 여행지를 정할 때, 우리가 놓치기 쉬운 것은 무엇인지 자신의 생각을 서술하시오.
+            <span class="text-blue-600 text-xs sm:text-sm font-semibold">(15점)</span>
+          </label>
+          <textarea id="q6" rows="4" required placeholder="여행자의 태도 및 비판적 성찰 관점을 담아 서술하세요."
+            class="w-full p-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-slate-900 focus:outline-none"></textarea>
+        </div>
+
+        <!-- 문항 7 (모바일 친화형 터치 버튼 구성) -->
+        <div class="bg-slate-50 p-4 sm:p-5 rounded-xl border border-slate-200 space-y-4">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">
+            [문항 7] 제시된 여행 사례들이 여행의 종류 중 어디에 해당하는지 골라보세요. <span class="text-blue-600 text-xs sm:text-sm font-semibold">(10점)</span>
+          </h2>
+          
+          <div class="text-xs sm:text-sm bg-white p-3 rounded-lg border border-slate-200 text-slate-700">
+            <p class="font-bold text-slate-900 mb-1">《인도까지 걸어간 신라 승려 혜초》</p>
+            <p>혜초는 더 깊이 불교를 공부하기 위해 바닷길로 중국에 간 후 중앙아시아와 인도까지 이어지는 험난하고 긴 여정을 떠났습니다. 부처의 발자취와 불교 사원을 여행하며 당시 문화와 모습을 《왕오천축국전》에 기록했습니다.</p>
+          </div>
+
+          <div class="space-y-4 pt-1">
+            <!-- 1) 여행 동기 -->
+            <div>
+              <p class="font-bold text-xs sm:text-sm text-slate-900 mb-2">1) 여행 동기 (4점)</p>
+              <div class="grid grid-cols-3 gap-2">
+                <label class="flex items-center justify-center p-3 bg-white border border-slate-300 rounded-lg cursor-pointer text-xs sm:text-sm font-medium has-[:checked]:bg-slate-900 has-[:checked]:text-white has-[:checked]:border-slate-900 transition active:scale-95">
+                  <input type="radio" name="q7_motivation" value="레크리에이션 여행" required class="hidden">
+                  <span>레크리에이션</span>
+                </label>
+                <label class="flex items-center justify-center p-3 bg-white border border-slate-300 rounded-lg cursor-pointer text-xs sm:text-sm font-medium has-[:checked]:bg-slate-900 has-[:checked]:text-white has-[:checked]:border-slate-900 transition active:scale-95">
+                  <input type="radio" name="q7_motivation" value="교육 여행" class="hidden">
+                  <span>교육 여행</span>
+                </label>
+                <label class="flex items-center justify-center p-3 bg-white border border-slate-300 rounded-lg cursor-pointer text-xs sm:text-sm font-medium has-[:checked]:bg-slate-900 has-[:checked]:text-white has-[:checked]:border-slate-900 transition active:scale-95">
+                  <input type="radio" name="q7_motivation" value="비즈니스 여행" class="hidden">
+                  <span>비즈니스</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 2) 여행 대상지 -->
+            <div>
+              <p class="font-bold text-xs sm:text-sm text-slate-900 mb-2">2) 여행 대상지 (3점)</p>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex items-center justify-center p-3 bg-white border border-slate-300 rounded-lg cursor-pointer text-xs sm:text-sm font-medium has-[:checked]:bg-slate-900 has-[:checked]:text-white has-[:checked]:border-slate-900 transition active:scale-95">
+                  <input type="radio" name="q7_destination" value="국내 여행" required class="hidden">
+                  <span>국내 여행</span>
+                </label>
+                <label class="flex items-center justify-center p-3 bg-white border border-slate-300 rounded-lg cursor-pointer text-xs sm:text-sm font-medium has-[:checked]:bg-slate-900 has-[:checked]:text-white has-[:checked]:border-slate-900 transition active:scale-95">
+                  <input type="radio" name="q7_destination" value="국외 여행" class="hidden">
+                  <span>국외 여행</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 3) 여행 기간 -->
+            <div>
+              <p class="font-bold text-xs sm:text-sm text-slate-900 mb-2">3) 여행 기간 (3점)</p>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex items-center justify-center p-3 bg-white border border-slate-300 rounded-lg cursor-pointer text-xs sm:text-sm font-medium has-[:checked]:bg-slate-900 has-[:checked]:text-white has-[:checked]:border-slate-900 transition active:scale-95">
+                  <input type="radio" name="q7_period" value="단기 여행" required class="hidden">
+                  <span>단기 여행</span>
+                </label>
+                <label class="flex items-center justify-center p-3 bg-white border border-slate-300 rounded-lg cursor-pointer text-xs sm:text-sm font-medium has-[:checked]:bg-slate-900 has-[:checked]:text-white has-[:checked]:border-slate-900 transition active:scale-95">
+                  <input type="radio" name="q7_period" value="장기 여행" class="hidden">
+                  <span>장기 여행</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 저장 버튼 (모바일 풀 너비 및 터치 반응) -->
+        <div class="pt-3">
+          <button type="submit"
+            class="w-full py-4 px-6 bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-white font-bold text-base sm:text-lg rounded-xl shadow-lg transition duration-150 cursor-pointer active:scale-[0.99]">
+            저장
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. 저장 후 송출 화면 (정중앙 수고하셨습니다 문구 + 하단 숨김 버튼) -->
+  <div id="completeSection" class="hidden min-h-screen flex flex-col justify-between items-center px-4 py-12">
+    <div></div>
+    
+    <div class="text-center space-y-4 max-w-sm mx-auto my-auto">
+      <div class="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto shadow-inner">
+        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+        </svg>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">수고하셨습니다.</h1>
+      <p class="text-slate-600 text-sm sm:text-base font-medium">수행평가 답안 저장이 정상적으로 완료되었습니다.</p>
+    </div>
+
+    <!-- 하단 은은한 교사용 다운로드 버튼 -->
+    <div class="w-full text-center pt-6">
+      <button onclick="downloadDatasetCSV()" 
+        class="text-[11px] text-slate-400 hover:text-slate-600 bg-transparent py-1 px-3 rounded transition cursor-pointer">
+        📊 통계 분석 데이터셋 다운로드 (.csv)
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function toggleTrack(type) {
+      const q3Label = document.getElementById('q3_label');
+      const q4Label = document.getElementById('q4_label');
+      if (type === '직접 경험') {
+        q3Label.innerText = "[문항 3] 알랭 드 보통은 '기대에 대하여'에서 여행 전 상상한 이미지와 실제 여행지에 차이가 있다고 말한다. 자신의 여행 경험을 떠올려, '기대'와 '실제'가 달랐던 사례를 구체적으로 소개하시오. (15점)";
+        q4Label.innerText = "[문항 4] 위 경험을 통해 어떤 영향(어떤 생각)을 받았는지 서술하시오. (15점)";
+      } else {
+        q3Label.innerText = "[문항 3] 여행에 대한 직접 경험이 없다면, 미디어를 통해 접한 여행지를 통해 예상과 달랐던 여행에 대해 구체적으로 소개하시오. (15점)";
+        q4Label.innerText = "[문항 4] 위 경험을 통해 출연진(혹은 간접 경험한 본인)이 어떤 영향을 받았는지 서술하시오. (15점)";
+      }
+    }
+
+    let currentResponse = null;
+
+    function processSubmit(e) {
+      e.preventDefault();
+      
+      const form = document.getElementById('quizForm');
+      const studentId = document.getElementById('studentId').value.trim();
+      const studentName = document.getElementById('studentName').value.trim();
+      const trackType = form.querySelector('input[name="trackType"]:checked').value;
+      const q1 = document.getElementById('q1').value.trim();
+      const q2 = document.getElementById('q2').value.trim();
+      const q3 = document.getElementById('q3').value.trim();
+      const q4 = document.getElementById('q4').value.trim();
+      const q5 = document.getElementById('q5').value.trim();
+      const q6 = document.getElementById('q6').value.trim();
+      const q7_mot = form.querySelector('input[name="q7_motivation"]:checked').value;
+      const q7_dest = form.querySelector('input[name="q7_destination"]:checked').value;
+      const q7_per = form.querySelector('input[name="q7_period"]:checked').value;
+
+      let q7_score = 0;
+      if (q7_mot === '교육 여행') q7_score += 4;
+      if (q7_dest === '국외 여행') q7_score += 3;
+      if (q7_per === '장기 여행') q7_score += 3;
+
+      const now = new Date();
+      const timestamp = now.getFullYear() + "-" + 
+                        String(now.getMonth() + 1).padStart(2, '0') + "-" + 
+                        String(now.getDate()).padStart(2, '0') + " " + 
+                        String(now.getHours()).padStart(2, '0') + ":" + 
+                        String(now.getMinutes()).padStart(2, '0');
+
+      currentResponse = {
+        timestamp: timestamp,
+        studentId: studentId,
+        studentName: studentName,
+        trackType: trackType,
+        q1: q1,
+        q2: q2,
+        q3: q3,
+        q4: q4,
+        q5: q5,
+        q6: q6,
+        q7_mot: q7_mot,
+        q7_dest: q7_dest,
+        q7_per: q7_per,
+        q7_score: q7_score
+      };
+
+      let allData = JSON.parse(localStorage.getItem('travel_geo_eval_data') || '[]');
+      allData.push(currentResponse);
+      localStorage.setItem('travel_geo_eval_data', JSON.stringify(allData));
+
+      // 화면 전환
+      document.getElementById('surveySection').classList.add('hidden');
+      document.getElementById('completeSection').classList.remove('hidden');
+      window.scrollTo(0, 0);
+    }
+
+    function escapeCSV(text) {
+      if (text === null || text === undefined) return '""';
+      let str = String(text).replace(/"/g, '""');
+      return `"${str}"`;
+    }
+
+    function downloadDatasetCSV() {
+      let allData = JSON.parse(localStorage.getItem('travel_geo_eval_data') || '[]');
+      if (allData.length === 0 && currentResponse) {
+        allData = [currentResponse];
+      }
+
+      if (allData.length === 0) {
+        alert('저장된 데이터가 없습니다.');
+        return;
+      }
+
+      const headers = [
+        "제출일시", "학번", "이름", "트랙구분",
+        "문항1_답안", "문항2_답안", "문항3_답안", "문항4_답안", "문항5_답안", "문항6_답안",
+        "문항7_동기", "문항7_대상지", "문항7_기간",
+        "문항1_채점(15)", "문항2_채점(15)", "문항3_채점(15)", "문항4_채점(15)", "문항5_채점(15)", "문항6_채점(15)", "문항7_점수(10)",
+        "총점", "t검정_집단구분(독립변수)"
+      ];
+
+      let csvRows = [];
+      csvRows.push(headers.join(","));
+
+      allData.forEach(row => {
+        const rowData = [
+          escapeCSV(row.timestamp),
+          escapeCSV(row.studentId),
+          escapeCSV(row.studentName),
+          escapeCSV(row.trackType),
+          escapeCSV(row.q1),
+          escapeCSV(row.q2),
+          escapeCSV(row.q3),
+          escapeCSV(row.q4),
+          escapeCSV(row.q5),
+          escapeCSV(row.q6),
+          escapeCSV(row.q7_mot),
+          escapeCSV(row.q7_dest),
+          escapeCSV(row.q7_per),
+          "", "", "", "", "", "",
+          row.q7_score,
+          "",
+          ""
+        ];
+        csvRows.push(rowData.join(","));
+      });
+
+      const csvString = "\uFEFF" + csvRows.join("\r\n");
+      const blob = new Blob([csvString], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.setAttribute("href", url);
+      link.setAttribute("download", `여행지리_수행평가1_통계데이터_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>
